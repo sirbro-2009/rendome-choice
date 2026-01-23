@@ -6,7 +6,9 @@ let theStart = $.getElementById("theStart")
 let theChoice = $.getElementById("theChoice")
 let reDOit = $.getElementById("reDOit")
 let counter = $.getElementById("counter")
-let i = -20
+let sound = $.getElementById("theSound")
+let winerSOund = $.getElementById("winerSOund")
+let i = -30
 theStart.onclick = ()=>{
 if(textValue.value.length> 0){
 let theValue = (textValue.value)
@@ -19,7 +21,7 @@ else{
 
 let interva  = setInterval(() => {
 let rendom = parseInt(Math.random()*theArray.length)
-
+sound.play()
 theChoice.value = `choice is\n ${theArray[rendom]}`
 ++i
 
@@ -32,11 +34,12 @@ if(i === 0){
         bottom:100,
         behavior:"smooth",
     })
-    i = -20
+    i = -30
     theChoice.style.transform  = "scale(1.2)"
     theChoice.style.color = "red"
     theChoice.style.fontSize = "45px"
     theStart.style.display = "none"
+    winerSOund.play()
 }
 counter.textContent = `${i>0?i:i*-1}`
 }, 250);
