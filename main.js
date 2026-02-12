@@ -10,7 +10,7 @@ let sound = $.getElementById("theSound")
 let winerSOund = $.getElementById("winerSOund")
 let i = -30
 theStart.onclick = ()=>{
-if(textValue.value.length> 0){
+if(textValue.value.trim()){
 let theValue = (textValue.value)
 let theArray = theValue.split("\n")
 if(theArray.length === 1){
